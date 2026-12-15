@@ -4,6 +4,24 @@
 [move]
 version = 4
 
+[pinned.ptu.MoveStdlib]
+source = { git = "https://github.com/MystenLabs/sui.git", subdir = "crates/sui-framework/packages/move-stdlib", rev = "2177079a531428cdd05fc726d1fe539ea82ca34c" }
+use_environment = "ptu"
+manifest_digest = "C4FE4C91DE74CBF223B2E380AE40F592177D21870DC2D7EB6227D2D694E05363"
+deps = {}
+
+[pinned.ptu.Sui]
+source = { git = "https://github.com/MystenLabs/sui.git", subdir = "crates/sui-framework/packages/sui-framework", rev = "2177079a531428cdd05fc726d1fe539ea82ca34c" }
+use_environment = "ptu"
+manifest_digest = "E04B4F4C7F47016AF4280DAE14BE91E113E3211F2835DFAC6DBF85109893DBCB"
+deps = { MoveStdlib = "MoveStdlib" }
+
+[pinned.ptu.token]
+source = { root = true }
+use_environment = "ptu"
+manifest_digest = "AFAAFE608A0173ED295929513261DB6A6BBE53BAC6333876AC44F60B913AC087"
+deps = { std = "MoveStdlib", sui = "Sui" }
+
 [pinned.testnet.MoveStdlib]
 source = { git = "https://github.com/MystenLabs/sui.git", subdir = "crates/sui-framework/packages/move-stdlib", rev = "b979a730b73afb8e5f9a9672fa7b09afbff6479b" }
 use_environment = "testnet"
